@@ -6,7 +6,7 @@ env:
   # Replace this with the resource name copied from Lakebase:
   # production -> Computes -> primary -> Get ID -> Copy resource name.
   - name: ENDPOINT_NAME
-    value: "REPLACE_WITH_LAKEBASE_ENDPOINT_RESOURCE_NAME"
+    valueFrom: "postgres"
   - name: WEATHER_SCHEMA
     value: "weather"
   - name: WEATHER_DOCUMENTS_TABLE
