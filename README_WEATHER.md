@@ -53,3 +53,9 @@ The demo uses a curated US city/state coordinate map. Add coordinates in `weathe
 
 ## Troubleshooting: `can't adapt type 'dict'`
 The NWS raw payload is a Python dictionary. The application wraps it with `psycopg2.extras.Json` before writing to the PostgreSQL `JSONB` column because psycopg2 does not automatically adapt a Python dictionary to JSONB.
+
+
+## Running the embedding notebook
+Open `notebooks/ingest_weather_embeddings.py` as a Databricks notebook. Run the first cell to install `sentence-transformers`, `psycopg2-binary`, and `databricks-sdk`. If the notebook prompts for a Python restart, restart the session and then run the second cell. The second cell imports the repository's `ingest_weather_embeddings.py` and runs `main()`.
+
+The embedding script writes each embedding with the parent `weather_documents.id` as `document_id`.
