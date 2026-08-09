@@ -1,7 +1,7 @@
 import os
 from contextlib import contextmanager
 import psycopg2
-from psycopg2.extras import RealDictCursor, execute_values
+from psycopg2.extras import RealDictCursor, execute_values, Json
 from databricks.sdk import WorkspaceClient
 
 _workspace = WorkspaceClient()
@@ -60,7 +60,7 @@ def upsert_weather_documents(documents, schema, table):
        payload=EXCLUDED.payload, synced_at=EXCLUDED.synced_at'''
     vals = [(d["id"],d["location"],d["source_type"],d.get("headline"),
              d["narrative_text"],d.get("issued_at"),d.get("effective_at"),
-             d["payload"],d["synced_at"]) for d in documents]
+             Json(d["payload"]),d["synced_at"]) for d in documents]
     with get_connection() as conn:
         with conn.cursor() as cur:
             execute_values(cur, sql, vals, page_size=100)

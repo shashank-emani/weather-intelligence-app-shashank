@@ -49,3 +49,7 @@ Chunk size: 800 characters. Overlap: 100 characters. Model: `sentence-transforme
 
 ## Limitations
 The demo uses a curated US city/state coordinate map. Add coordinates in `weather_client.py` for additional locations.
+
+
+## Troubleshooting: `can't adapt type 'dict'`
+The NWS raw payload is a Python dictionary. The application wraps it with `psycopg2.extras.Json` before writing to the PostgreSQL `JSONB` column because psycopg2 does not automatically adapt a Python dictionary to JSONB.
