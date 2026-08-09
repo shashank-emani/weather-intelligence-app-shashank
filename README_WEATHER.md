@@ -13,7 +13,7 @@ The app creates a dedicated `weather` schema:
 - `weather.weather_documents`
 - `weather.weather_embeddings`
 
-The embedding column is `VECTOR(384)` with an HNSW cosine index.
+The embedding column is `VECTOR(384)` with a Lakebase ANN cosine index. Lakebase Search must be enabled for the project, and `lakebase_vector` must be installed.
 
 ## Databricks App setup
 Create a new App, for example `weather-intelligence-app`. Add the existing Lakebase database as:
@@ -30,6 +30,11 @@ In Lakebase → production → Computes → primary → Get ID → Copy resource
 `projects/<project-id>/branches/<branch-id>/endpoints/<endpoint-id>`
 
 Do not put a PostgreSQL password or connection URL in Git.
+
+## Vector prerequisite
+Before the first sync, enable Lakebase Search for the Lakebase project and run:
+`CREATE EXTENSION IF NOT EXISTS lakebase_vector CASCADE;`
+Verify that both `lakebase_vector` and `vector` appear in `pg_extension`.
 
 ## Run
 1. Deploy the App.

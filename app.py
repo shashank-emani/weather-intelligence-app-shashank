@@ -51,7 +51,7 @@ def ensure_tables():
     """)
     lakebase.run_write(f"""
         CREATE INDEX IF NOT EXISTS idx_{EMBEDS}_vector
-        ON {s}.{e} USING hnsw (embedding vector_cosine_ops)
+        ON {s}.{e} USING lakebase_ann (embedding vector_cosine_ops)
     """)
 
 def embedding_model():

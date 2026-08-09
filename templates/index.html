@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather Intelligence</title>
 <style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 20px}section{border:1px solid #ddd;border-radius:12px;padding:20px;margin:20px 0}input,button{font:inherit;padding:10px;margin:5px 0}input{width:100%;box-sizing:border-box}pre{background:#f5f6f8;padding:12px;white-space:pre-wrap}</style></head>
-<body><h1>Weather Intelligence</h1><p>NWS → Lakebase → pgvector semantic search</p>
+<body><h1>Weather Intelligence</h1><p>NWS → Lakebase → pgvector / Lakebase ANN semantic search</p>
 <section><h2>Sync weather</h2><input id="loc" value="Chicago, IL; Austin, TX"><button onclick="sync()">Sync</button><pre id="sr"></pre></section>
 <section><h2>Semantic search</h2><input id="q" value="flash flood risk this weekend"><button onclick="search()">Search</button><pre id="qr"></pre></section>
 <script>
