@@ -3,8 +3,8 @@ command:
   - "app.py"
 
 env:
-  # Replace this with the resource name copied from Lakebase:
-  # production -> Computes -> primary -> Get ID -> Copy resource name.
+  # Resource key "postgres" must match the Lakebase resource
+  # attached to this Databricks App.
   - name: ENDPOINT_NAME
     valueFrom: "postgres"
   - name: WEATHER_SCHEMA
